@@ -3,7 +3,31 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.37614.0 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Belshina.Api", "Belshina.Api\Belshina.Api.csproj", "{B9788E7C-A31B-41E1-8851-E41358CBCAF8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Belshina.Shared", "Belshina.Shared\Belshina.Shared.csproj", "{C932B286-D910-44A7-9C79-F62D780D0BE3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Belshina.Client", "Belshina.Client\Belshina.Client.csproj", "{ED05F305-C254-4D4E-B158-727945191104}"
+EndProject
 Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B9788E7C-A31B-41E1-8851-E41358CBCAF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B9788E7C-A31B-41E1-8851-E41358CBCAF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B9788E7C-A31B-41E1-8851-E41358CBCAF8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B9788E7C-A31B-41E1-8851-E41358CBCAF8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C932B286-D910-44A7-9C79-F62D780D0BE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C932B286-D910-44A7-9C79-F62D780D0BE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C932B286-D910-44A7-9C79-F62D780D0BE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C932B286-D910-44A7-9C79-F62D780D0BE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ED05F305-C254-4D4E-B158-727945191104}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED05F305-C254-4D4E-B158-727945191104}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED05F305-C254-4D4E-B158-727945191104}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED05F305-C254-4D4E-B158-727945191104}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection

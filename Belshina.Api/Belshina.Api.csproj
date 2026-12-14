@@ -10,4 +10,9 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.19" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Belshina.Client\Belshina.Client.csproj" />
+    <ProjectReference Include="..\Belshina.Shared\Belshina.Shared.csproj" />
+  </ItemGroup>
+
 </Project>
