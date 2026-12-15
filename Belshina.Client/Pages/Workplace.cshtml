@@ -1,0 +1,6 @@
+@page "{role?}"
+@model Belshina.Client.Pages.WorkplaceModel
+@{ ViewData["Active"] = Model.Wp.ActiveMenu; }
+<div id="wp" data-role="@Model.Wp.Role">
+    <partial name="_Content" model="Model.Wp" />
+</div>

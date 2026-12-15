@@ -1,0 +1,32 @@
+@page
+@model Belshina.Client.Pages.LoginModel
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Вход — MES/SCADA</title><link rel="stylesheet" href="~/css/site.css" /></head>
+<body class="login">
+<div class="loginbox">
+    <h1>ОАО «Белшина» MES/SCADA</h1>
+    <p class="sub">Вход в систему</p>
+    @if (Model.Error != null) { <div class="formerr">@Model.Error</div> }
+    <form method="post">
+        <label class="fld"><span>Логин</span><input asp-for="Login" autocomplete="username" autofocus /></label>
+        <label class="fld"><span>Пароль</span><input asp-for="Password" type="password" autocomplete="current-password" /></label>
+        <button class="btn primary block" type="submit">Войти</button>
+    </form>
+    @if (Model.Demo.Count > 0)
+    {
+        <hr />
+        <p class="muted">Демо-учётки (только в режиме разработки). Пароль задан в appsettings API:</p>
+        @foreach (var u in Model.Demo)
+        {
+            <button type="button" class="btn outline block demo" data-login="@u.Login">@u.FullName — <small>@u.Position</small></button>
+        }
+        <script>
+            document.querySelectorAll('.demo').forEach(b => b.onclick = () => {
+                document.querySelector('[name=Login]').value = b.dataset.login;
+                document.querySelector('[name=Password]').focus();
+            });
+        </script>
+    }
+</div></body></html>

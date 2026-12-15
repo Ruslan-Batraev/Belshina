@@ -1,6 +1,49 @@
-@Belshina.Api_HostAddress = http://localhost:5291
+# Укажите порт из Properties/launchSettings.json (профиль http или https)
+@Belshina.Api_HostAddress = http://localhost:5090
 
-GET {{Belshina.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### 1. Вход -> получаем токен (пароль задаётся в appsettings.json, Demo:Password)
+# @name login
+POST {{Belshina.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{ "login": "logist", "password": "belshina2024" }
 
 ###
+@token = {{login.response.body.$.token}}
+
+### 2. Кто я
+GET {{Belshina.Api_HostAddress}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### 3. Доступные рабочие места
+GET {{Belshina.Api_HostAddress}}/api/workplaces
+Authorization: Bearer {{token}}
+
+### 4. Данные рабочего места (KPI, таблицы, график, кнопки)
+GET {{Belshina.Api_HostAddress}}/api/workplaces/Logist
+Authorization: Bearer {{token}}
+
+### 5. Нажатие кнопки: назначить рампу (без values сервер вернёт форму)
+POST {{Belshina.Api_HostAddress}}/api/workplaces/Logist/actions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "action": "l_assign" }
+
+### 6. То же с заполненной формой
+POST {{Belshina.Api_HostAddress}}/api/workplaces/Logist/actions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "action": "l_assign", "values": { "trip": "Р-24/0985 — Новик", "ramp": "4 — Рампа 4" } }
+
+### 7. Чужое рабочее место -> 403
+GET {{Belshina.Api_HostAddress}}/api/workplaces/Programmer
+Authorization: Bearer {{token}}
+
+### 8. Статус системы (аварийная остановка)
+GET {{Belshina.Api_HostAddress}}/api/system/status
+Authorization: Bearer {{token}}
+
+### 9. Список демо-учёток (только Development)
+GET {{Belshina.Api_HostAddress}}/api/auth/demo-users

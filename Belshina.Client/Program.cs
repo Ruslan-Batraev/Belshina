@@ -1,35 +1,51 @@
-namespace Belshina.Client
-{
-    public class Program
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
+using Belshina.Client.Infrastructure;
+using Belshina.Shared;
+using Microsoft.AspNetCore.Authentication.Cookies;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddRazorPages();
+builder.Services.AddSingleton(HtmlEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.Latin1Supplement,
+    UnicodeRanges.Cyrillic, UnicodeRanges.GeneralPunctuation, UnicodeRanges.Arrows, UnicodeRanges.BoxDrawing,
+    UnicodeRanges.LetterlikeSymbols, UnicodeRanges.MiscellaneousSymbols, UnicodeRanges.Dingbats));
+
+// Вход в клиент: зашифрованная cookie; внутри неё лежит JWT-токен API.
+builder.Services
+    .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(o =>
     {
-        public static void Main(string[] args)
-        {
-            var builder = WebApplication.CreateBuilder(args);
+        o.LoginPath = "/Login";
+        o.AccessDeniedPath = "/Login";
+        o.Cookie.Name = ".Belshina.Auth";
+        o.Cookie.HttpOnly = true;
+        o.SlidingExpiration = false;          // срок cookie = сроку токена API
+    });
+builder.Services.AddAuthorization();
+builder.Services.AddAntiforgery();            // защита POST-запросов от кнопок (заголовок RequestVerificationToken)
 
-            // Add services to the container.
-            builder.Services.AddRazorPages();
+// Типизированный клиент API (из Belshina.Shared) + автоматическая подстановка токена
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddTransient<TokenHandler>();
+builder.Services.AddHttpClient<BelshinaApiClient>(c =>
+{
+    var url = builder.Configuration["Api:BaseUrl"] ?? throw new InvalidOperationException("Api:BaseUrl не задан в appsettings.json");
+    c.BaseAddress = new Uri(url);
+    c.Timeout = TimeSpan.FromSeconds(15);
+}).AddHttpMessageHandler<TokenHandler>();
 
-            var app = builder.Build();
+var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
-            if (!app.Environment.IsDevelopment())
-            {
-                app.UseExceptionHandler("/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-                app.UseHsts();
-            }
-
-            app.UseHttpsRedirection();
-
-            app.UseRouting();
-
-            app.UseAuthorization();
-
-            app.MapStaticAssets();
-            app.MapRazorPages()
-               .WithStaticAssets();
-
-            app.Run();
-        }//���� ���� ���� ����
-    }
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error");
+    app.UseHttpsRedirection();
 }
+
+app.UseStaticFiles();
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapRazorPages();
+app.Run();

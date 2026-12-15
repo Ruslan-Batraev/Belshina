@@ -1,0 +1,99 @@
+@model WorkplaceDto
+@if (Model.Banner != null) { <div class="banner">⚠ @Model.Banner</div> }
+
+<div class="head">
+    <div>
+        <h1>@Model.Title <span class="tag">@Model.Tag</span></h1>
+        <p class="sub">@Model.Subtitle</p>
+    </div>
+    <div class="head-actions">
+        @foreach (var a in Model.HeaderActions) { <partial name="_Btn" model="a" /> }
+    </div>
+</div>
+
+<section class="kpis">
+    @foreach (var k in Model.Kpis)
+    {
+        <div class="kpi @k.Tone">
+            <div class="kpi-t"><span>@k.Title</span> @if (k.Badge != null) { <span class="badge @k.Tone">@k.Badge</span> }</div>
+            <div class="kpi-v">@k.Value</div>
+            <div class="kpi-s">@k.Sub</div>
+            @if (k.Progress is int p) { <div class="bar"><i style="width:@(p)%"></i></div> }
+        </div>
+    }
+</section>
+
+@if (Model.Scan is { } sc)
+{
+    <section class="panel scan">
+        <h2>Быстрое сканирование и размещение покрышек</h2>
+        <div class="scanrow">
+            <input id="scanInput" value="@sc.Value" placeholder="Штрихкод / RFID-метка" autocomplete="off" />
+            <partial name="_Btn" model="sc.Scan" />
+            <partial name="_Btn" model="sc.Manual" />
+        </div>
+        <div class="muted">@sc.Hint</div>
+    </section>
+}
+
+@if (Model.Alert is { } al)
+{
+    <section class="alertcard">
+        <div>
+            <span class="badge warn">@al.Tag</span>
+            <h3>@al.Title</h3>
+            <p>@al.Text</p>
+        </div>
+        <div class="alert-btns">
+            @foreach (var b in al.Buttons) { <partial name="_Btn" model="b" /> }
+        </div>
+    </section>
+}
+
+@if (Model.Chart is { } ch)
+{
+    <section class="panel">
+        <h2>@ch.Title</h2>
+        <div class="chart" data-chart="@System.Text.Json.JsonSerializer.Serialize(ch, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase })"></div>
+    </section>
+}
+
+<div class="grid2">
+    <div>
+        @foreach (var t in Model.Tables)
+        {
+            <section class="panel">
+                <h2>@t.Title</h2>
+                <div class="scroll">
+                <table>
+                    <thead><tr>@foreach (var c in t.Columns) { <th>@c</th> }</tr></thead>
+                    <tbody>
+                    @foreach (var row in t.Rows)
+                    {
+                        <tr>
+                        @foreach (var c in row)
+                        {
+                            <td>
+                                @if (c.Buttons != null) { foreach (var b in c.Buttons) { <partial name="_Btn" model="b" /> } }
+                                else if (c.Tone != null) { <span class="pill @c.Tone">@c.Text</span> }
+                                else { <span class="@(c.Mono ? "mono" : "")">@c.Text</span> }
+                                @if (c.Sub != null) { <div class="muted">@c.Sub</div> }
+                            </td>
+                        }
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+                </div>
+                @if (t.Footer != null) { <div class="tfoot">@t.Footer</div> }
+            </section>
+        }
+    </div>
+    @if (Model.SideActions.Any())
+    {
+        <aside class="panel side">
+            <h2>Быстрое реагирование</h2>
+            @foreach (var a in Model.SideActions) { <partial name="_Btn" model="a" /> }
+        </aside>
+    }
+</div>

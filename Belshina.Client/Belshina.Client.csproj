@@ -6,4 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Belshina.Shared\Belshina.Shared.csproj" />
+  </ItemGroup>
+
 </Project>
