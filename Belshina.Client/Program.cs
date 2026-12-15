@@ -30,6 +30,6 @@ namespace Belshina.Client
                .WithStaticAssets();
 
             app.Run();
-        }
+        }//Пися Сися Пися Сися
     }
 }
